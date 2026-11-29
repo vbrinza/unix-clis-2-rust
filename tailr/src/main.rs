@@ -80,5 +80,10 @@ mod tests {
         let res = parse_num("-3".to_string());
         assert!(res.is_ok());
         assert_eq!(res.unwrap(), TakeNum(-3));
+
+        // Zero is zero
+        let res = parse_num("0".to_string());
+        assert!(res.is_ok());
+        assert_eq!(res.unwrap(), TakeNum(0));
     }
 }

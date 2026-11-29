@@ -15,6 +15,7 @@ jobs:
       findr: ${{ steps.filter.outputs.findr }}
       grepr: ${{ steps.filter.outputs.grepr }}
       headr: ${{ steps.filter.outputs.headr }}
+      tailr: ${{ steps.filter.outputs.tailr }}
       uniqr: ${{ steps.filter.outputs.uniqr }}
       wcr: ${{ steps.filter.outputs.wcr }}
       commr: ${{ steps.filter.outputs.commr }}
@@ -34,6 +35,8 @@ jobs:
               - 'grepr/**'
             headr:
               - 'headr/**'
+            tailr:
+              - 'tailr/**'
             uniqr:
               - 'uniqr/**'
             wcr:
@@ -51,6 +54,7 @@ jobs:
           - findr
           - grepr
           - headr
+          - tailr
           - uniqr
           - wcr
           - commr

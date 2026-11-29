@@ -60,6 +60,8 @@ fn parse_num(val: String) -> Result<TakeValue> {
 
 #[cfg(test)]
 mod tests {
+    use std::assert_eq;
+
     use super::{TakeValue::*, parse_num};
 
     #[test]
@@ -73,5 +75,10 @@ mod tests {
         let res = parse_num("+3".to_string());
         assert!(res.is_ok());
         assert_eq!(res.unwrap(), TakeNum(3));
+
+        // An explicit "-" value should result in a negative number
+        let res = parse_num("-3".to_string());
+        assert!(res.is_ok());
+        assert_eq!(res.unwrap(), TakeNum(-3));
     }
 }
